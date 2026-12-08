@@ -55,6 +55,8 @@
 
   --ease:cubic-bezier(.2,.7,.2,1);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .44 0 0 0 0 .40 0 0 0 0 .30 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .05' numOctaves='5' seed='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff3e2' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='40' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .012' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .46 0 0 0 0 .36 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -79,7 +81,8 @@ a{color:inherit}
 
 /* paper */
 .paper{position:relative;background:var(--paper)}
-.paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;background:var(--grain) 0 0/240px;mix-blend-mode:multiply;opacity:.55}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:var(--fibre) 0 0/500px,var(--tex) 0 0/600px;mix-blend-mode:multiply;opacity:.56}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;background:var(--grain) 0 0/240px;mix-blend-mode:multiply;opacity:.8}
 
 /* painted flowers */
 .floral{position:absolute;pointer-events:none;z-index:3;aspect-ratio:var(--floral-ar)}
@@ -149,7 +152,7 @@ a{color:inherit}
   100%{transform:translateY(0) scale(var(--zoom,5));z-index:6}
 }
 .play .card-in{animation:fadeOut .45s ease 2.9s forwards}
-.play .env-card::after{animation:fadeOut .45s ease 2.9s forwards}
+.play .env-card::before,.play .env-card::after{animation:fadeOut .45s ease 2.9s forwards}
 .play .env-card{animation:cardGo 2.5s linear 1.75s forwards, cardEdge .45s ease 2.9s forwards}
 @keyframes cardEdge{to{outline-color:transparent;box-shadow:0 0 0 rgba(0,0,0,0)}}
 
